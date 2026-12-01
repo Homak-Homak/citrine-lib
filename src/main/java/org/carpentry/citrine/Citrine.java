@@ -2,16 +2,17 @@ package org.carpentry.citrine;
 
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
-import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.util.Identifier;
 import org.carpentry.citrine.api.supporter.SupporterList;
+import org.carpentry.citrine.api.util.MiscDevUtils;
 import org.carpentry.citrine.api.util.SupporterUtils;
 import org.carpentry.citrine.dev.CitrineEffects;
 import org.carpentry.citrine.dev.CitrineItems;
 import org.carpentry.citrine.api.item.OnKillItem;
 import org.carpentry.citrine.api.item.OnUserDeathItem;
 import org.carpentry.citrine.api.util.particles.CitrineParticles;
+import org.carpentry.citrine.dev.SimpleRegistryTest;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -33,9 +34,10 @@ public class Citrine implements ModInitializer {
 	public void onInitialize() {
 		CitrineParticles.init();
 
-		if (FabricLoader.getInstance().isDevelopmentEnvironment()) {
+		if (MiscDevUtils.isDev()) {
 			CitrineItems.init();
 			CitrineEffects.init();
+			SimpleRegistryTest.init();
 		}
 
 		ServerLivingEntityEvents.ALLOW_DEATH.register(((target, damageSource, damageAmount) -> {
