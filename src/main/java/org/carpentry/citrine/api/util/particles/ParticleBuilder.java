@@ -80,7 +80,6 @@ public final class ParticleBuilder {
                     serverWorld.spawnParticles(player, effect, true, x, y, z, 0, vx, vy, vz, 1.0);
                 }
             } else if (viewDistance > 32) {
-                // client: vanilla drops particles over 32 blocks away unless forced
                 world.addImportantParticle(effect, true, x, y, z, vx, vy, vz);
             } else {
                 world.addParticle(effect, x, y, z, vx, vy, vz);
