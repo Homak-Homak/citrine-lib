@@ -14,6 +14,7 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.UUID;
+import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.atomic.AtomicReference;
 
 import net.fabricmc.loader.api.FabricLoader;
@@ -29,7 +30,11 @@ public final class SupporterList {
             new AtomicReference<>(Collections.emptySet());
 
     public SupporterList(String id, URI uri) {
-        this.id = id;
+        try {
+            this.id = id;
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
         this.uri = uri;
 
         this.cachePath = FabricLoader.getInstance()
@@ -67,7 +72,7 @@ public final class SupporterList {
      * Requests an immediate refresh
      * @return true if the remote list was fetched and applied successfully
      */
-    public java.util.concurrent.CompletableFuture<Boolean> refresh() {
+    public CompletableFuture<Boolean> refresh() {
         return SupporterRefreshManager.refresh(this);
     }
 
