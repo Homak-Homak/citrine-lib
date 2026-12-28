@@ -12,6 +12,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Mixin(ParticleManager.class)
@@ -24,11 +25,14 @@ public abstract class ParticleManagerMixin {
 
     @Inject(method = "<clinit>", at = @At("TAIL"))
     private static void citrine$addSheets(CallbackInfo ci) {
-        PARTICLE_TEXTURE_SHEETS = ImmutableList.<ParticleTextureSheet>builder()
-                .addAll(PARTICLE_TEXTURE_SHEETS)
-                .add(CitrineParticleSheets.TRANSLUCENT_NO_DEPTH)
-                .add(CitrineParticleSheets.TRANSLUCENT_NO_DEPTH)
-                .add(CitrineParticleSheets.ADDITIVE)
-                .build();
+        List<ParticleTextureSheet> sheets = new ArrayList<>(PARTICLE_TEXTURE_SHEETS);
+
+        int customIndex = sheets.indexOf(ParticleTextureSheet.CUSTOM);
+        if (customIndex < 0) customIndex = sheets.size();
+
+        sheets.add(customIndex, CitrineParticleSheets.TRANSLUCENT_NO_DEPTH);
+        sheets.add(customIndex + 1, CitrineParticleSheets.ADDITIVE);
+
+        PARTICLE_TEXTURE_SHEETS = ImmutableList.copyOf(sheets);
     }
 }
