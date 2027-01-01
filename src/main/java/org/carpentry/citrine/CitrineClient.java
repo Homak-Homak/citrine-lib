@@ -16,10 +16,10 @@ import org.carpentry.citrine.api.render.CubeRenderer;
 import org.carpentry.citrine.api.render.QuadRenderer;
 import org.carpentry.citrine.api.util.EasingType;
 import org.carpentry.citrine.api.util.MiscDevUtils;
-import org.carpentry.citrine.api.util.particles.CitrineParticles;
+import org.carpentry.citrine.api.particles.CitrineParticles;
 import org.carpentry.citrine.dev.CitrineShaders;
 import org.carpentry.citrine.dev.TestShaderCallback;
-import org.carpentry.citrine.particle.CitrineParticle;
+import org.carpentry.citrine.api.particles.CitrineParticle;
 
 import java.awt.*;
 

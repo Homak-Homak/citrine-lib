@@ -1,4 +1,4 @@
-package org.carpentry.citrine.particle;
+package org.carpentry.citrine.api.particles;
 
 import com.mojang.brigadier.StringReader;
 import com.mojang.serialization.Codec;
@@ -6,7 +6,6 @@ import net.minecraft.network.PacketByteBuf;
 import net.minecraft.particle.ParticleEffect;
 import net.minecraft.particle.ParticleType;
 import net.minecraft.registry.Registries;
-import org.carpentry.citrine.api.util.particles.ParticleProperties;
 
 public class CitrineParticleEffect implements ParticleEffect {
     private final ParticleType<CitrineParticleEffect> type;

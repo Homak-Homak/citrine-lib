@@ -3,9 +3,12 @@
   "package": "org.carpentry.citrine.mixin",
   "compatibilityLevel": "JAVA_17",
   "mixins": [
+    "ItemMixin",
     "ItemStackMixin",
     "LivingEntityMixin",
-    "PlayerEntityMixin"
+    "PlayerEntityMixin",
+    "PlayerKeepOnDeathMixin",
+    "ServerPlayerEntityKeepMixin"
   ],
   "injectors": {
     "defaultRequire": 1

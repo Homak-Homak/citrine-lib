@@ -1,4 +1,4 @@
-package org.carpentry.citrine.api.util.particles;
+package org.carpentry.citrine.api.particles;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;

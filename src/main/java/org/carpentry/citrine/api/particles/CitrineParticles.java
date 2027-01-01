@@ -1,4 +1,4 @@
-package org.carpentry.citrine.api.util.particles;
+package org.carpentry.citrine.api.particles;
 
 import net.fabricmc.fabric.api.particle.v1.FabricParticleTypes;
 import net.minecraft.particle.ParticleType;
@@ -6,7 +6,6 @@ import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
 import net.minecraft.util.Identifier;
 import org.carpentry.citrine.Citrine;
-import org.carpentry.citrine.particle.CitrineParticleEffect;
 
 public final class CitrineParticles {
     private CitrineParticles() {}

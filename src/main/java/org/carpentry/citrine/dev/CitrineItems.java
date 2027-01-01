@@ -3,6 +3,7 @@ package org.carpentry.citrine.dev;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemGroups;
+import net.minecraft.item.ToolMaterials;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
 import org.carpentry.citrine.Citrine;
@@ -19,6 +20,7 @@ public class CitrineItems {
     public static final Item MANY_MODELS = registerItem("models", new ManyModelsItem(new Item.Settings()));
     public static final Item SPEAR = registerItem("spear", new TestSpearItem(new Item.Settings()));
     public static final Item SUPPORTER = registerItem("supporter", new SupporterOnlyItem(new Item.Settings()));
+    public static final Item BURN_DEATH = registerItem("burn_death", new BurningDeathItem(ToolMaterials.DIAMOND, new Item.Settings()));
 
     private static Item registerItem(String name, Item item) {
         return Registry.register(Registries.ITEM, Citrine.id(name), item);
@@ -35,6 +37,7 @@ public class CitrineItems {
             entries.add(MANY_MODELS);
             entries.add(SUPPORTER);
             entries.add(SHADER);
+            entries.add(BURN_DEATH);
         }));
     }
 }

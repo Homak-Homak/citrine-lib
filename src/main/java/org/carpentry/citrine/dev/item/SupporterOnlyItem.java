@@ -10,13 +10,11 @@ import net.minecraft.util.Hand;
 import net.minecraft.util.TypedActionResult;
 import net.minecraft.world.World;
 import org.carpentry.citrine.Citrine;
-import org.carpentry.citrine.api.client.shake.NetworkedScreenShake;
 import org.carpentry.citrine.api.cooldown.StackCooldownManager;
-import org.carpentry.citrine.api.util.EasingType;
 import org.carpentry.citrine.api.util.TimeUtils;
-import org.carpentry.citrine.api.util.particles.ParticleBuilder;
+import org.carpentry.citrine.api.particles.ParticleBuilder;
 import org.carpentry.citrine.api.util.schedule.TickSchedulerServer;
-import org.carpentry.citrine.api.util.particles.CitrineParticles;
+import org.carpentry.citrine.api.particles.CitrineParticles;
 
 import java.awt.*;
 

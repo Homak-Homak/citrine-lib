@@ -1,10 +1,9 @@
-package org.carpentry.citrine.api.util.particles;
+package org.carpentry.citrine.api.particles;
 
 import net.minecraft.particle.ParticleType;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.world.World;
-import org.carpentry.citrine.particle.CitrineParticleEffect;
 
 import java.util.ArrayList;
 import java.util.List;

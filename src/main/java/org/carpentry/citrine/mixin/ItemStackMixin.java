@@ -9,9 +9,11 @@ import net.minecraft.util.Hand;
 import net.minecraft.util.TypedActionResult;
 import net.minecraft.world.World;
 import org.carpentry.citrine.api.cooldown.StackCooldownManager;
+import org.carpentry.citrine.api.item.SimpleBurningItem;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(ItemStack.class)
@@ -50,6 +52,15 @@ public abstract class ItemStackMixin {
 
         if (StackCooldownManager.isCoolingDown(user.getWorld(), self)) {
             cir.setReturnValue(ActionResult.PASS);
+        }
+    }
+
+    @Inject(method = "postHit", at = @At("HEAD"))
+    private void citrine$burnOnHit(LivingEntity target, PlayerEntity attacker, CallbackInfo ci) {
+        ItemStack self = (ItemStack) (Object) this;
+
+        if (self.getItem() instanceof SimpleBurningItem item && item.canApplyBurn()) {
+            target.setOnFireFor(item.getBurnDuration());
         }
     }
 }

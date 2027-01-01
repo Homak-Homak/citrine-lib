@@ -1,4 +1,4 @@
-package org.carpentry.citrine.particle;
+package org.carpentry.citrine.api.particles;
 
 import com.mojang.blaze3d.platform.GlStateManager;
 import com.mojang.blaze3d.systems.RenderSystem;

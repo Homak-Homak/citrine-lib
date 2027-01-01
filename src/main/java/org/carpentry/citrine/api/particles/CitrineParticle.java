@@ -1,15 +1,10 @@
-package org.carpentry.citrine.particle;
+package org.carpentry.citrine.api.particles;
 
-import com.mojang.blaze3d.systems.RenderSystem;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.particle.*;
-import net.minecraft.client.render.*;
-import net.minecraft.client.texture.SpriteAtlasTexture;
-import net.minecraft.client.texture.TextureManager;
 import net.minecraft.client.world.ClientWorld;
 import net.minecraft.util.math.MathHelper;
-import org.carpentry.citrine.api.util.particles.ParticleProperties;
 
 @Environment(EnvType.CLIENT)
 public class CitrineParticle extends SpriteBillboardParticle {

@@ -11,7 +11,7 @@ import org.carpentry.citrine.dev.CitrineEffects;
 import org.carpentry.citrine.dev.CitrineItems;
 import org.carpentry.citrine.api.item.OnKillItem;
 import org.carpentry.citrine.api.item.OnUserDeathItem;
-import org.carpentry.citrine.api.util.particles.CitrineParticles;
+import org.carpentry.citrine.api.particles.CitrineParticles;
 import org.carpentry.citrine.dev.SimpleRegistryTest;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
